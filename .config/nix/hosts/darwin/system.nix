@@ -1,7 +1,13 @@
 { config, ... }: {
   nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.auto-optimise-store = true;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+
+  environment.variables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
 
   networking.hostName = "cynte";
   networking.localHostName = "cynte";

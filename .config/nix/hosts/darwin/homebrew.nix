@@ -16,6 +16,7 @@
       "raycast"
       "discord"
       "sf-symbols"
+      "claude"
     ];
     onActivation.cleanup = "zap";
     onActivation.autoUpdate = true;

@@ -20,6 +20,8 @@ zinit light Aloxaf/fzf-tab
 
 autoload -U compinit && compinit
 
+fpath+=~/.zfunc
+
 bindkey -e
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward

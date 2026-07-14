@@ -369,6 +369,37 @@ return {
 			end,
 			desc = "File Explorer",
 		},
+		-- Diagnostics / quickfix (replaces trouble.nvim)
+		{
+			"<leader>xx",
+			function()
+				Snacks.picker.diagnostics()
+			end,
+			desc = "Diagnostics",
+		},
+		{
+			"<leader>xX",
+			function()
+				Snacks.picker.diagnostics_buffer()
+			end,
+			desc = "Buffer Diagnostics",
+		},
+		{
+			"<leader>xL",
+			function()
+				Snacks.picker.loclist()
+			end,
+			desc = "Location List",
+		},
+		{
+			"<leader>xQ",
+			function()
+				Snacks.picker.qflist()
+			end,
+			desc = "Quickfix List",
+		},
+		{ "[q", "<cmd>cprev<CR>", desc = "Previous Quickfix Item" },
+		{ "]q", "<cmd>cnext<CR>", desc = "Next Quickfix Item" },
 		-- Zoom
 		{
 			"<leader>z",
