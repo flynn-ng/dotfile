@@ -73,8 +73,10 @@ in
       # Vi mode
       setw -g mode-keys vi
       # Terminal settings
-      set -g default-terminal "screen-256color"
-      set -ag terminal-overrides ",$TERM:Tc"
+      set -g default-terminal "tmux-256color"
+      set -as terminal-features ",*:RGB:usstyle"
+       
+      set -as terminal-overrides ',xterm-256color:Setulc=\E[58::2::::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%d%;m'
 
       # Base index
       set -g base-index 1

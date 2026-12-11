@@ -23,5 +23,6 @@
     claude-code
 
     bitwarden-cli
+    github-copilot-cli
   ];
 }

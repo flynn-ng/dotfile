@@ -2,6 +2,7 @@ return {
 	"folke/snacks.nvim",
 	priority = 1000,
 	lazy = false,
+	---@type snacks.Config
 	opts = {
 		bigfile = {
 			enabled = true,
@@ -95,9 +96,17 @@ return {
 				explorer = {
 					ignored = true,
 					hidden = true,
-					layout = { preset = "vertical", preview = false, cycle = false },
+					diagnostics = false,
+					layout = { preset = "vertical", preview = false, cycle = false, auto_hide = { "input" } },
 					auto_close = true,
 					win = {
+						list = {
+							keys = {
+								["/"] = function()
+									vim.api.nvim_feedkeys("/", "n", false)
+								end,
+							},
+						},
 						input = {
 							keys = {
 								["<CR>"] = { { "pick_win", "jump" }, mode = { "n", "i" } },

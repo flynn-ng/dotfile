@@ -23,9 +23,9 @@ keymap.set("n", "<C-o>", "<C-o>zz")
 keymap.set("n", "<C-t>", "<C-t>zz")
 keymap.set("n", "n", "nzzzv")
 keymap.set("n", "N", "Nzzzv")
-keymap.set("n", "<leader>y", [["+y"]])
-keymap.set("n", "<leader>Y", [["+Y"]])
-keymap.set({ "n", "v" }, "<leader>d", [["_d"]])
+keymap.set("n", "<leader>y", [["+y]])
+keymap.set("n", "<leader>Y", [["+Y]])
+keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 -- keymap.set(
 -- 	"n",
 -- 	"<leader>s",
@@ -35,4 +35,4 @@ keymap.set({ "n", "v" }, "<leader>d", [["_d"]])
 keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected up" })
 keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected down" })
 
-keymap.set("x", "<leader>p", [["_dp"]])
+keymap.set("x", "<leader>p", [["_dP]])

@@ -16,7 +16,7 @@ opt.expandtab = true
 opt.autoindent = true
 opt.smartindent = true
 
-opt.wrap = true
+opt.wrap = false
 opt.linebreak = true
 
 opt.scrolloff = 8

@@ -13,7 +13,7 @@ return {
 				yaml = { "prettierd" },
 				markdown = { "prettierd" },
 				nix = { "nixpkgs_fmt" },
-				go = { "gofumpt", "gofmt" },
+				go = { "gofumpt" },
 				lua = { "stylua" },
 			},
 			format_on_save = {

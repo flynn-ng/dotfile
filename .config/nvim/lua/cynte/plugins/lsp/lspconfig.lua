@@ -46,7 +46,7 @@ return {
 				keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
 				opts.desc = "Restart LSP"
-				keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts)
+				keymap.set("n", "<leader>rs", "<cmd>lsp restart<CR>", opts)
 
 				opts.desc = "Toggle inlay hints"
 				keymap.set("n", "<leader>i", function()
@@ -60,15 +60,16 @@ return {
 			capabilities = require("blink.cmp").get_lsp_capabilities(),
 		})
 
-		-- shared by ts_ls for both javascript and typescript
 		local ts_inlay_hints = {
-			includeInlayEnumMemberValueHints = true,
-			includeInlayFunctionLikeReturnTypeHints = true,
-			includeInlayFunctionParameterTypeHints = true,
-			includeInlayParameterNameHints = "all",
-			includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-			includeInlayPropertyDeclarationTypeHints = true,
-			includeInlayVariableTypeHints = true,
+			parameterNames = {
+				enabled = "literals",
+				suppressWhenArgumentMatchesName = true,
+			},
+			parameterTypes = { enabled = true },
+			variableTypes = { enabled = true },
+			propertyDeclarationTypes = { enabled = true },
+			functionLikeReturnTypes = { enabled = true },
+			enumMemberValues = { enabled = true },
 		}
 
 		vim.lsp.config.lua_ls = {
@@ -94,16 +95,22 @@ return {
 			},
 		}
 
-		vim.lsp.config.ts_ls = {
-			cmd = { "typescript-language-server", "--stdio" },
+		vim.lsp.config.tsgo = {
+			cmd = { "tsc", "--lsp", "--stdio" },
 			filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-			root_markers = { "package.json", "tsconfig.json", "jsconfig.json", ".git" },
-			init_options = { preferences = { disableSuggestions = true } },
+			root_markers = {
+				"package.json",
+				"tsconfig.json",
+				"jsconfig.json",
+				".git",
+				"yarn.lock",
+				"pnpm-lock.yaml",
+				"bun.lock",
+			},
 			on_attach = function(_, bufnr)
 				vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 			end,
 			settings = {
-				javascript = { inlayHints = ts_inlay_hints },
 				typescript = { inlayHints = ts_inlay_hints },
 			},
 		}
@@ -134,17 +141,11 @@ return {
 		}
 
 		vim.lsp.config.dockerls = {
-			cmd = { "docker-language-server", "--stdio" },
+			cmd = { "docker-language-server", "start", "--stdio" },
 			filetypes = { "dockerfile" },
 			root_markers = { "Dockerfile", ".git" },
 		}
 
-		vim.lsp.config.sqls = {
-			cmd = { "sqls" },
-			filetypes = { "sql" },
-			root_markers = { ".git" },
-		}
-
-		vim.lsp.enable({ "lua_ls", "ts_ls", "gopls", "dockerls", "sqls" })
+		vim.lsp.enable({ "lua_ls", "tsgo", "gopls", "dockerls" })
 	end,
 }
